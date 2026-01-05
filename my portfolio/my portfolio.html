@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bhuvneswari - Portfolio</title>
+    <style>
+        /* Basic Reset and Variables */
+:root {
+    --primary-color: #3498db; /* Blue */
+    --secondary-color: #2c3e50; /* Dark Navy */
+    --light-bg: #f4f4f9;
+    --dark-text: #333;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    color: var(--dark-text);
+    background-color: var(--light-bg);
+}
+
+a {
+    text-decoration: none;
+    color: var(--primary-color);
+}
+
+/* --- Header Navigation Bar --- */
+.main-header {
+    background: var(--secondary-color);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--white);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+}
+
+.nav-links li {
+    margin-left: 20px;
+}
+
+.nav-links a {
+    color: var(--white);
+    font-weight: 500;
+    padding: 5px 10px;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--primary-color);
+}
+
+
+/* --- Section 1: About --- */
+.about-section {
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 40px 20px;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.about-content {
+    flex: 2;
+}
+
+.about-content h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    color: var(--secondary-color);
+}
+
+.about-content p {
+    font-size: 1.25rem;
+    margin-bottom: 1.5rem;
+}
+
+.profile-image-container {
+    flex: 1;
+    text-align: center;
+}
+
+.profile-image {
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    border-radius: 50%; /* Makes the image a circle */
+    border: 5px solid var(--primary-color);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.cta-button {
+    display: inline-block;
+    background-color: var(--primary-color);
+    color: var(--white);
+    padding: 10px 20px;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+    font-weight: bold;
+}
+
+.cta-button:hover {
+    background-color: #2980b9; /* A slightly darker blue */
+}
+
+
+/* --- Section 2: Skills --- */
+.skills-section {
+    background-color: var(--white);
+    padding: 60px 20px;
+    text-align: center;
+    border-top: 1px solid #ddd;
+}
+
+.skills-section h2 {
+    font-size: 2rem;
+    margin-bottom: 30px;
+    color: var(--secondary-color);
+}
+
+.skills-grid {
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    /* Create a responsive 3-column layout */
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
+    gap: 20px;
+}
+
+.skill-card {
+    background: var(--light-bg);
+    padding: 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    color: var(--secondary-color);
+    border: 1px solid #ccc;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s;
+}
+
+.skill-card:hover {
+    transform: translateY(-5px);
+    background-color: var(--primary-color);
+    color: var(--white);
+    border-color: var(--primary-color);
+}
+
+/* --- New Section: Education --- */
+.education-section {
+    padding: 60px 20px;
+    text-align: center;
+    background-color: var(--light-bg);
+    border-top: 1px solid #ddd;
+}
+
+.education-section h2 {
+    font-size: 2rem;
+    margin-bottom: 40px;
+    color: var(--secondary-color);
+}
+
+.education-card {
+    max-width: 800px;
+    margin: 0 auto;
+    background: var(--white);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    text-align: left;
+}
+
+.education-item {
+    border-bottom: 1px dashed #ccc;
+    padding-bottom: 15px;
+    margin-bottom: 15px;
+}
+
+.education-item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.degree {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    margin-bottom: 5px;
+}
+
+.institution {
+    font-weight: bold;
+    color: var(--secondary-color);
+}
+
+.year {
+    font-style: italic;
+    color: #777;
+    float: right; /* Aligns the year to the right */
+}
+
+
+/* --- Footer Section / Contact Details --- */
+.contact-footer {
+    background: var(--secondary-color);
+    color: var(--white);
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.footer-content h3 {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+.contact-details {
+    margin: 20px 0;
+}
+
+.contact-details p {
+    margin: 5px 0;
+}
+
+.contact-details a {
+    color: #ffd700; /* Gold color for links */
+    transition: color 0.3s;
+}
+
+.contact-details a:hover {
+    color: var(--primary-color);
+}
+
+.copyright {
+    margin-top: 20px;
+    font-size: 0.8rem;
+    opacity: 0.7;
+}
+
+/* --- New Section: Experience --- */
+.experience-section {
+    padding: 60px 20px;
+    text-align: center;
+    background-color: var(--light-bg);
+    border-top: 1px solid #ddd;
+}
+
+.experience-section h2 {
+    font-size: 2rem;
+    margin-bottom: 40px;
+    color: var(--secondary-color);
+}
+
+.experience-card {
+    max-width: 900px;
+    margin: 0 auto;
+    background: var(--white);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    text-align: left;
+}
+
+.experience-item {
+    border-bottom: 1px solid #eee;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+}
+
+.experience-item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.role {
+    font-size: 1.4rem;
+    color: var(--secondary-color);
+    margin-bottom: 5px;
+}
+
+.company {
+    font-size: 1.1rem;
+    color: #555;
+    margin-bottom: 10px;
+}
+
+.duration {
+    font-style: italic;
+    float: right;
+    color: var(--primary-color);
+}
+
+.experience-item ul {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+.experience-item li {
+    margin-bottom: 8px;
+    padding-left: 20px;
+    position: relative;
+    font-size: 1rem;
+}
+
+.experience-item li::before {
+    content: "•";
+    color: var(--primary-color);
+    font-weight: bold;
+    display: inline-block;
+    width: 1em;
+    margin-left: -1em;
+}
+
+
+/* --- New Section: Projects --- */
+.projects-section {
+    padding: 60px 20px;
+    text-align: center;
+    background-color: var(--white); /* White background for contrast */
+}
+
+.projects-section h2 {
+    font-size: 2rem;
+    margin-bottom: 40px;
+    color: var(--secondary-color);
+}
+
+.projects-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+    gap: 30px;
+}
+
+.project-card {
+    background: var(--light-bg);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+    text-align: left;
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.project-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.project-info {
+    padding: 20px;
+}
+
+.project-info h3 {
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.project-info p {
+    font-size: 1rem;
+    margin-bottom: 15px;
+    color: #555;
+}
+
+.project-links {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.project-link-btn {
+    display: inline-block;
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-weight: bold;
+    text-align: center;
+    transition: background-color 0.3s;
+    background-color: var(--primary-color);
+    color: var(--white);
+    border: 2px solid var(--primary-color);
+}
+
+.project-link-btn.secondary {
+    background-color: transparent;
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.project-link-btn.secondary:hover {
+    background-color: var(--primary-color);
+    color: var(--white);
+}
+
+/* Ensure responsiveness for small screens */
+@media (max-width: 768px) {
+    .duration {
+        float: none; 
+        display: block;
+    }
+    .project-links {
+        flex-direction: column;
+    }
+}
+
+/* --- Basic Responsiveness (Mobile-Friendly) --- */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+    }
+
+    .nav-links {
+        margin-top: 10px;
+        justify-content: center;
+    }
+
+    .nav-links li {
+        margin: 0 10px;
+    }
+
+    .about-section {
+        flex-direction: column; /* Stacks image and content on small screens */
+        text-align: center;
+    }
+
+    .profile-image-container {
+        order: -1; /* Puts the image above the text on mobile */
+        margin-bottom: 20px;
+    }
+
+    .profile-image {
+        max-width: 200px;
+    }
+    
+    .year {
+        float: none; /* Stacks year below institution on small screens */
+        display: block;
+    }
+}
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <nav class="navbar">
+            <div class="logo">BHUVANESWARI</div>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#education">Education</a></li> 
+                <li><a href="#experience">Experience</a></li> 
+                <li><a href="#projects">Projects</a></li> 
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="about" class="about-section">
+            <div class="about-content">
+                <h1>Hello, I'm Bhuvneswari</h1>
+                <p>I'm an **Enthusiastic and dedicated entry-level Full Stack Developer** skilled in modern web development technologies, including HTML5, CSS3, JavaScript (ES6+), and Node.js. Completed an intensive [AI fullstack Developer] program with hands-on experience developing three complete, functional web applications. Quick learner with a passion for problem-solving, clean code, and database management (e.g., PostgreSQL). Seeking a developer position to contribute immediately and grow within a dynamic team environment.
+                    </p>
+                <a href="#contact" class="cta-button">Get In Touch</a>
+            </div>
+            <div class="profile-image-container">
+                <img src="images/bhuvana image.jpg" alt="A professional photo of Bhuvneswari" class="profile-image">
+            </div>
+        </section>
+        
+        <section id="skills" class="skills-section">
+            <h2>🛠️ Skills & Expertise</h2>
+            <div class="skills-grid">
+                <div class="skill-card">HTML5</div>
+                <div class="skill-card">CSS3</div>
+                <div class="skill-card">JavaScript (ES6+)</div>
+                <div class="skill-card">Power BI</div>
+                <div class="skill-card">Git & GitHub</div>
+                <div class="skill-card">PostgreSQL</div>
+                </div>
+        </section>
+
+        <section id="experience" class="experience-section">
+    <h2>💼 Professional Experience</h2>
+    <div class="experience-card">
+        <div class="experience-item">
+            <h3 class="role">Data Visualization Specialist / Software Trainee</h3>
+            <p class="company">**Borgwarner** <span class="duration">June2023 –  July2024</span></p>
+            <ul>
+                <li>Developed **interactive dashboards using Power BI** to track key performance indicators (KPIs) for [e.g., Sales, Operations] resulting in a **15% improvement** in data-driven decisions.</li>
+                <li>Created and deployed **Power Apps solutions** for [e.g., internal surveys, inventory tracking], automating manual reporting processes.</li>
+                <li>Managed and optimized data queries using **PostgreSQL** to ensure accurate and timely reporting sources for all visualization projects.</li>
+            </ul>
+        </div>
+        <div class="experience-item">
+            <h3 class="role">Software Trainee / Data Analyst Intern</h3>
+            <p class="company">**Vega Intellisoft PVT LMT** <span class="duration">June2023 –  July2024</span></p>
+            <ul>
+                <li>Assisted in the development of front-end components using **HTML, CSS, and JavaScript** for client prototypes.</li>
+                <li>Conducted basic data analysis and prepared preliminary reports using Power BI fundamentals.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section id="projects" class="projects-section">
+    <h2>📂 Featured Projects & Dashboards</h2>
+    <div class="projects-grid">
+
+        <div class="project-card">
+            <img src="images/powerbi.webp" alt="Image of Sales Performance Dashboard" class="project-image">
+            <div class="project-info">
+                <h3>Sales Performance Dashboard (Power BI)</h3>
+                <p>Designed a comprehensive **Power BI dashboard** visualizing regional sales data, revenue trends, and forecasting. Implemented complex DAX measures for dynamic filtering.</p>
+                <div class="project-links">
+                    <a href="[Live Report/Demo Link]" target="_blank" class="project-link-btn">View Report</a>
+                    <a href="[GitHub or Code Link]" target="_blank" class="project-link-btn secondary">Code/Documentation</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="project-card">
+            <img src="images/pro1.webp" alt="Image of Custom Power App Interface" class="project-image">
+            <div class="project-info">
+                <h3>Internal Leave Request App (Power Apps)</h3>
+                <p>Developed a custom **Power App** connected to **SharePoint/Dataverse** to streamline the leave request process. Reduced manual approval time by 40%.</p>
+                <div class="project-links">
+                    <a href="[Live App/Demo Link]" target="_blank" class="project-link-btn">App Demo</a>
+                    <a href="[GitHub or Documentation Link]" target="_blank" class="project-link-btn secondary">Documentation</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="project-card">
+            <img src="images/enquiryform.png" alt="Image of Full Stack Web Application" class="project-image">
+            <div class="project-info">
+                <h3>Simple Task Manager (Full Stack)</h3>
+                <p>A full-stack web application built using **HTML/CSS/JavaScript** on the front-end, with **PostgreSQL** for data persistence.</p>
+                <div class="project-links">
+                    <a href="[Live Demo URL]" target="_blank" class="project-link-btn">Live Demo</a>
+                    <a href="[GitHub Repo URL]" target="_blank" class="project-link-btn secondary">GitHub Repo</a>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+</section>
+
+        <section id="education" class="education-section">
+            <h2>🎓 Education & Training</h2>
+            <div class="education-card">
+                <div class="education-item">
+                    <p class="degree">Full Stack AI Developer Certification</p>
+                    <p class="institution">AI Full Stack Developer Program</p>
+                    <p class="year">2025</p>
+                    <p>Intensive training focused on end-to-end web application development, machine learning fundamentals, and data visualization techniques.</p>
+                </div>
+                <div class="education-item">
+                    <p class="degree">Bachelor's Degree : BBA</p>
+                    <p class="institution">Bishop Heber College, Trichy</p>
+                    <p class="year">2017</p>
+                    <p>Relevant coursework included [mention a course like Data Structures or Database Management].</p>
+                </div>
+                 <div class="education-item">
+                    <p class="degree">Master Degree : MBA</p>
+                    <p class="institution">Annamalai University, Chidambaram</p>
+                    <p class="year">2019</p>
+                    <p>Relevant coursework included [mention a course like Data Structures or Database Management].</p>
+                </div>
+            </div>
+        </section>
+        </main>
+
+    <footer id="contact" class="contact-footer">
+        <div class="footer-content">
+            <h3>🤝 Let's Connect!</h3>
+            <p>I'm currently available for freelance projects and new opportunities. Drop me a line!</p>
+            <div class="contact-details">
+                <p>Email: <a href="mailto:bhuvaneshwaribalu1996@gmail.com">bhuvaneshwaribalu1996@gmail.com</a></p>
+                <p>LinkedIn: <a href="[Your LinkedIn URL]" target="_blank">linkedin.com/in/yourprofile</a></p>
+                <p>GitHub: <a href="[Your GitHub URL]" target="_blank">github.com/bhuvana2508</a></p>
+                <p>CONTACT : 9600370906</p>
+            </div>
+            <p class="copyright">&copy; 2025 Bhuvneswari. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
